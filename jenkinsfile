@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/saiashish13/JenkinsPipeline.git',
+                    credentialsId: 'github-token'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'javac Sample.java'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                sh 'java Sample'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying the job'
+            }
+        }
+    }
+}
+
